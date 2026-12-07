@@ -1,0 +1,56 @@
+/* Clinix-AI - style.css
+   Blue-Green theme. Simple, clean.
+   TODO: dark mode later if needed */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif; background: #eef6f5; color: #16211f; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 18px 14px 100px; }
+
+/* Header - blue to green gradient */
+.top { background: linear-gradient(135deg, #0d6efd, #0bb98a); color: #fff; padding: 20px; border-radius: 18px; }
+.top h1 { font-size: 26px; }
+.top p { font-size: 13px; opacity: .9; margin-top: 4px; }
+
+/* Search */
+.search { display: flex; gap: 8px; align-items: center; background: #fff; border-radius: 14px; padding: 11px 12px; margin-top: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.search input { border: 0; outline: 0; width: 100%; font-size: 14px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.chip { background: #fff; border: 1px solid #d9e8e5; padding: 7px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+.chip.active { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+
+/* Sections */
+.section { margin-top: 18px; }
+.section h2 { font-size: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.link { color: #0d6efd; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* Hospital card */
+.card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.card h3 { font-size: 15px; }
+.card .meta { font-size: 12.5px; color: #5a6b68; margin: 6px 0; line-height: 1.5; }
+.badge { background: #e6f7f0; color: #0a8a66; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid #ddd; background: #fff; padding: 7px 12px; border-radius: 10px; font-size: 13px; cursor: pointer; }
+.btn.primary { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+.empty { background: #fff; padding: 14px; border-radius: 14px; color: #777; font-size: 13px; }
+
+/* Chat FAB */
+.chat-fab { position: fixed; right: 16px; bottom: 18px; background: #0d6efd; color: #fff; border: 0; padding: 13px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(13,110,253,.35); z-index: 10; }
+
+/* Chatbox - same as previous project */
+.chatbox { display: none; position: fixed; right: 12px; bottom: 70px; width: min(380px, calc(100vw - 24px)); height: 520px; max-height: 80vh; background: #fff; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.18); flex-direction: column; overflow: hidden; z-index: 20; }
+.chatbox.open { display: flex; }
+.chat-head { background: #0d6efd; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.online { color: #7dffb0; }
+.close-btn { background: rgba(255,255,255,.2); color: #fff; border: 0; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+#chat { flex: 1; overflow-y: auto; padding: 12px; background: #f6f9f8; }
+.msg { padding: 10px 12px; border-radius: 14px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.55; }
+.msg.user { background: #0d6efd; color: #fff; margin-left: 30px; }
+.msg.ai { background: #fff; border: 1px solid #e6e6e6; margin-right: 10px; }
+.msg.detail h4 { margin: 10px 0 4px; font-size: 14px; }
+.msg.detail ul { padding-left: 16px; margin-bottom: 6px; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid #eee; }
+.quick button { border: 1px solid #d9e8e5; background: #fff; padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+.input-row { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eee; }
+.input-row input { flex: 1; border: 1px solid #ddd; border-radius: 999px; padding: 10px 12px; outline: 0; }
+.input-row button { background: #0d6efd; color: #fff; border: 0; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+.disclaimer { font-size: 11px; color: #888; text-align: center; padding: 0 10px 8px; }
