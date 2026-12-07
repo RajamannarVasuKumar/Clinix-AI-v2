@@ -7,10 +7,10 @@ let isTyping = false;
 
 // Quick reply buttons data
 const QUICK_REPLIES = [
-  "Fever undi",
-  "Headache undi",
+  "I have Fever",
+  "I have Headache",
   "Cough / Cold",
-  "Stomach pain",
+  "Stomach Pain",
   "Find Hospital"
 ];
 
@@ -50,26 +50,26 @@ function hideTyping() {
 function getAIReply(userText) {
   let q = userText.toLowerCase();
 
-  if (q.includes("fever") || q.includes("jwaram")) {
-    return "Fever unda? Enni rojula nundi undi? Paracetamol veyakunda, ekkuva neellu thagu. 102F kanna ekkuva unte, daggarlo hospital ki velladam better. Nenu hospital suggest cheyala?";
+  if (q.includes("fever")) {
+    return "Do you have fever? Since how many days? Drink plenty of water and take rest. If fever is above 102F, please visit a nearby hospital. Shall I suggest a hospital for you?";
   }
-  if (q.includes("headache") || q.includes("tala")) {
-    return "Headache ki rest theesuko, light thakkuva chesuko. Ekkuva sepu phone chudaku. Migraine la anipisthe, General doctor ni kalavadam better.";
+  if (q.includes("headache")) {
+    return "For headache, please take rest and avoid bright light and mobile screen for some time. If it feels like migraine, it is better to consult a General doctor.";
   }
-  if (q.includes("cough") || q.includes("cold") || q.includes("dagg")) {
-    return "Cough / Cold ki warm water, steam theesuko. 3 rojula kanna ekkuva unte, General / Pulmonology doctor ni kalavandi.";
+  if (q.includes("cough") || q.includes("cold")) {
+    return "For Cough / Cold, drink warm water and take steam. If it continues for more than 3 days, please consult a General / Pulmonology doctor.";
   }
-  if (q.includes("stomach") || q.includes("kadupu")) {
-    return "Stomach pain ki light food theesuko, spicy avoid chey. Vomiting / loose motions unte, dehydration avvakunda ORS theesuko.";
+  if (q.includes("stomach")) {
+    return "For stomach pain, take light food and avoid spicy food. If you have vomiting or loose motions, take ORS to avoid dehydration.";
   }
   if (q.includes("hospital") || q.includes("doctor")) {
-    return "Nenu neeku daggarlo unna hospitals chupistha. Painunna Hospitals page lo city search chey, ledha city peru cheppu - nenu suggest chestha.";
+    return "I can show you nearby hospitals. Please search by city on the Hospitals page, or tell me your city name and I will suggest.";
   }
   if (q.includes("hi") || q.includes("hello") || q.includes("hey")) {
-    return "Hi! Nenu Clinix-AI ni. Neeku em problem undi? Fever, Headache, Cough - edaina cheppu, nenu help chestha.";
+    return "Hi! I am Clinix-AI. What is your health problem? You can tell me Fever, Headache, Cough or anything, I will help you.";
   }
 
-  return "Ardham ayyindi. Konchem detail ga cheppava? Eppati nundi problem undi? Fever / Pain / Cough emaina unda? Danini batti nenu hospital suggest chestha.";
+  return "Got it. Can you tell me in a little more detail? Since when do you have this problem? Do you have Fever / Pain / Cough? Based on that I will suggest a hospital.";
 }
 
 function sendMessage() {
@@ -115,7 +115,7 @@ function renderQuickReplies() {
 // Enter key to send
 document.addEventListener("DOMContentLoaded", () => {
   renderQuickReplies();
-  addMessage("Hi! Nenu Clinix-AI ni. Neeku em health problem undi? Kindha button noku ledha type chey.", "ai");
+  addMessage("Hi! I am Clinix-AI. What is your health problem? Tap a button below or type here.", "ai");
 
   const input = document.getElementById("chatInput");
   const sendBtn = document.getElementById("sendBtn");
