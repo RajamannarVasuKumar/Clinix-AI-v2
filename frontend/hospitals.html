@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospitals - Clinix-AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">Clinix-AI</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="hospitals.html" class="active">Hospitals</a>
+      <a href="booking.html">Book</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Find Hospitals Near You</h1>
+    <p class="subtitle">Search by city, area or speciality. 15+ hospitals across India.</p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search city, hospital, area... Ex: Guntur, Hyderabad, Cardiology" />
+      <select id="specFilter">
+        <option value="All">All Specialities</option>
+        <option value="General">General</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Ortho">Ortho</option>
+        <option value="Gastro">Gastro</option>
+        <option value="Oncology">Oncology</option>
+        <option value="Pediatrics">Pediatrics</option>
+      </select>
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <p id="resultCount"></p>
+    <div id="hospitalList" class="hospital-grid"></div>
+    <p id="noResult" style="display:none;">No hospitals found. Try another city or speciality.</p>
+  </main>
+
+  <footer class="footer">
+    <p>Clinix-AI - Your Health Assistant | This is a demo, not medical advice.</p>
+  </footer>
+
+  <script src="js/hospitals.js"></script>
+  <script>
+    // Render hospitals list
+    function renderHospitals(list) {
+      const box = document.getElementById("hospitalList");
+      const count = document.getElementById("resultCount");
+      const noResult = document.getElementById("noResult");
+      box.innerHTML = "";
+
+      count.innerText = list.length + " hospitals found";
+
+      if (list.length === 0) {
+        noResult.style.display = "block";
+        return;
+      }
+      noResult.style.display = "none";
+
+      list.forEach(h => {
+        const card = document.createElement("div");
+        card.className = "hospital-card";
+        card.innerHTML = `
+          <h3>${h.name}</h3>
+          <p class="area">${h.area}, ${h.city} • ${h.dist}</p>
+          <p class="spec">${h.spec}</p>
+          <p class="meta">⭐ ${h.rating} • ${h.open} • Fee ₹${h.fee}</p>
+          <div class="card-btns">
+            <a href="booking.html?hospital=${h.id}" class="btn-book">Book Appointment</a>
+            <button class="btn-call" onclick="alert('Calling ${h.name}...')">Call</button>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function doSearch() {
+      const q = document.getElementById("searchInput").value;
+      const spec = document.getElementById("specFilter").value;
+      const filtered = filterHospitals(q, spec);
+      renderHospitals(filtered);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHospitals(HOSPITALS);
+      document.getElementById("searchBtn").addEventListener("click", doSearch);
+      document.getElementById("searchInput").addEventListener("input", doSearch);
+      document.getElementById("specFilter").addEventListener("change", doSearch);
+    });
+  </script>
+</body>
+</html>
