@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinix-AI - AI Medical Assistant</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>✨ Clinix-AI</h1>
+    <p>AI Medical Assistant • Online • 10 Cities</p>
+  </header>
+
+  <div class="search"><span>🔍</span><input id="search" placeholder="Search disease, specialty, or symptoms..." /></div>
+  <div class="chips" id="chips"></div>
+
+  <section class="section">
+    <h2>Recommended Hospitals <span class="link">See all ›</span></h2>
+    <div id="list"></div>
+  </section>
+
+  <section class="section">
+    <h2>My Bookings</h2>
+    <div id="bookings"></div>
+  </section>
+</div>
+
+<button class="chat-fab" id="openChatBtn">💬 Chat</button>
+
+<div class="chatbox" id="chatbox">
+  <div class="chat-head">
+    <b>🤖 AI Health Assistant • <span class="online">Online</span></b>
+    <button id="closeChatBtn" class="close-btn">✕</button>
+  </div>
+  <div id="chat"></div>
+  <div class="quick" id="quickChips"></div>
+  <div class="input-row">
+    <input id="q" placeholder="Ask follow-up... Eg: I have fever since 2 days" />
+    <button id="sendBtn">➤</button>
+  </div>
+  <p class="disclaimer">Clinix-AI may provide suggestions. Always consult a doctor for emergency.</p>
+</div>
+
+<script src="js/hospitals.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
