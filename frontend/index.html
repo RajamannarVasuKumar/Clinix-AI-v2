@@ -1,50 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinix-AI - AI Medical Assistant</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinix-AI - Your Health Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1>✨ Clinix-AI</h1>
-    <p>AI Medical Assistant • Online • 10 Cities</p>
+
+  <header class="topbar">
+    <div class="logo">Clinix-AI</div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="hospitals.html">Hospitals</a>
+      <a href="booking.html">Book</a>
+    </nav>
   </header>
 
-  <div class="search"><span>🔍</span><input id="search" placeholder="Search disease, specialty, or symptoms..." /></div>
-  <div class="chips" id="chips"></div>
+  <main class="container">
+    <section class="hero">
+      <h1>Have a Health Problem? <br/> <span>Talk to Clinix-AI.</span></h1>
+      <p>Tell your symptom, we will suggest a hospital. 15+ hospitals across Guntur, Vijayawada, Hyderabad and more.</p>
+      <div class="hero-btns">
+        <a href="#chatSection" class="btn-primary">Start Chat Now</a>
+        <a href="hospitals.html" class="btn-secondary">View Hospitals</a>
+      </div>
+    </section>
 
-  <section class="section">
-    <h2>Recommended Hospitals <span class="link">See all ›</span></h2>
-    <div id="list"></div>
-  </section>
+    <section class="features">
+      <div class="feature-card">
+        <h3>AI Symptom Check</h3>
+        <p>Fever, Headache, Cough - tell anything, get instant guidance.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Hospitals Near You</h3>
+        <p>Search by city, area and speciality and choose the best hospital.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy Booking</h3>
+        <p>Book your appointment in 2 minutes. Get Booking ID instantly.</p>
+      </div>
+    </section>
 
-  <section class="section">
-    <h2>My Bookings</h2>
-    <div id="bookings"></div>
-  </section>
-</div>
+    <section id="chatSection" class="chat-section">
+      <h2>Chat with Clinix-AI</h2>
+      <p class="subtitle">Type below or tap a quick button.</p>
+      <div id="chatBox" class="chat-box"></div>
+      <div id="quickReplies" class="quick-replies"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ex: I have fever..." />
+        <button id="sendBtn">Send</button>
+      </div>
+      <p class="disclaimer">This is a demo only. In case of emergency, call 108.</p>
+    </section>
 
-<button class="chat-fab" id="openChatBtn">💬 Chat</button>
+    <section>
+      <h2>Top Hospitals</h2>
+      <div id="topHospitals" class="hospital-grid"></div>
+      <div style="text-align:center; margin-top:15px;">
+        <a href="hospitals.html" class="btn-secondary">View All Hospitals</a>
+      </div>
+    </section>
+  </main>
 
-<div class="chatbox" id="chatbox">
-  <div class="chat-head">
-    <b>🤖 AI Health Assistant • <span class="online">Online</span></b>
-    <button id="closeChatBtn" class="close-btn">✕</button>
-  </div>
-  <div id="chat"></div>
-  <div class="quick" id="quickChips"></div>
-  <div class="input-row">
-    <input id="q" placeholder="Ask follow-up... Eg: I have fever since 2 days" />
-    <button id="sendBtn">➤</button>
-  </div>
-  <p class="disclaimer">Clinix-AI may provide suggestions. Always consult a doctor for emergency.</p>
-</div>
+  <footer class="footer">
+    <p>Clinix-AI - Your Health Assistant | This is a demo, not medical advice.</p>
+  </footer>
 
-<script src="js/hospitals.js"></script>
-<script src="js/chat.js"></script>
-<script src="js/app.js"></script>
+  <script src="js/hospitals.js"></script>
+  <script src="js/chat.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const box = document.getElementById("topHospitals");
+      if (!box) return;
+      const top3 = HOSPITALS.slice(0, 3);
+      top3.forEach(h => {
+        const card = document.createElement("div");
+        card.className = "hospital-card";
+        card.innerHTML = `
+          <h3>${h.name}</h3>
+          <p class="area">${h.area}, ${h.city}</p>
+          <p class="spec">${h.spec}</p>
+          <p class="meta">Rating ${h.rating} | Fee Rs.${h.fee}</p>
+          <a href="booking.html?hospital=${h.id}" class="btn-book">Book Now</a>
+        `;
+        box.appendChild(card);
+      });
+    });
+  </script>
 </body>
 </html>
