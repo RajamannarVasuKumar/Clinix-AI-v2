@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment - Clinix-AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">Clinix-AI</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="hospitals.html">Hospitals</a>
+      <a href="booking.html" class="active">Book</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Book Appointment</h1>
+    <p class="subtitle">Fill details, confirm chey - appointment ready!</p>
+
+    <form id="bookingForm" class="book-form">
+      <label>Hospital Select Chey</label>
+      <select id="hospitalSelect" required>
+        <option value="">-- Hospital Select Chey --</option>
+      </select>
+
+      <label>Patient Name</label>
+      <input type="text" id="patientName" placeholder="Ex: Vasu Kumar" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="patientPhone" placeholder="10-digit mobile" pattern="[0-9]{10}" required />
+
+      <label>Date</label>
+      <input type="date" id="bookDate" required />
+
+      <label>Time Slot</label>
+      <select id="timeSlot" required>
+        <option value="">-- Slot Select Chey --</option>
+        <option>09:00 AM - 10:00 AM</option>
+        <option>10:00 AM - 11:00 AM</option>
+        <option>11:00 AM - 12:00 PM</option>
+        <option>04:00 PM - 05:00 PM</option>
+        <option>05:00 PM - 06:00 PM</option>
+        <option>06:00 PM - 07:00 PM</option>
+      </select>
+
+      <label>Problem / Symptoms (Optional)</label>
+      <textarea id="symptoms" rows="3" placeholder="Ex: Fever 2 days, Headache"></textarea>
+
+      <button type="submit" class="btn-primary">Confirm Booking</button>
+    </form>
+
+    <div id="bookingSuccess" class="success-box" style="display:none;">
+      <h2>✅ Booking Confirmed!</h2>
+      <p id="successText"></p>
+      <p>Booking ID: <b id="bookingId"></b></p>
+      <a href="index.html" class="btn-book">Back to Home</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Clinix-AI - Your Health Assistant | This is a demo, not medical advice.</p>
+  </footer>
+
+  <script src="js/hospitals.js"></script>
+  <script>
+    // Fill hospital dropdown from hospitals.js
+    function loadHospitals() {
+      const select = document.getElementById("hospitalSelect");
+      HOSPITALS.forEach(h => {
+        const opt = document.createElement("option");
+        opt.value = h.id;
+        opt.text = h.name + " - " + h.city + " (₹" + h.fee + ")";
+        select.appendChild(opt);
+      });
+
+      // If came from hospitals.html?hospital=3, auto-select it
+      const params = new URLSearchParams(window.location.search);
+      const hid = params.get("hospital");
+      if (hid) select.value = hid;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadHospitals();
+      // Set min date = today
+      const dateInput = document.getElementById("bookDate");
+      dateInput.min = new Date().toISOString().split("T")[0];
+
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const hId = document.getElementById("hospitalSelect").value;
+        const name = document.getElementById("patientName").value;
+        const phone = document.getElementById("patientPhone").value;
+        const date = document.getElementById("bookDate").value;
+        const slot = document.getElementById("timeSlot").value;
+
+        const hospital = HOSPITALS.find(x => String(x.id) === String(hId));
+        const bookingId = "CLX" + Math.floor(1000 + Math.random() * 9000);
+
+        document.getElementById("bookingForm").style.display = "none";
+        const box = document.getElementById("bookingSuccess");
+        box.style.display = "block";
+        document.getElementById("successText").innerText =
+          "Hi " + name + ", mee appointment " + (hospital ? hospital.name : "") + " lo " + date + " " + slot + " ki confirm ayyindi. Confirmation SMS " + phone + " ki vasthundi.";
+        document.getElementById("bookingId").innerText = bookingId;
+      });
+    });
+  </script>
+</body>
+  </html>
