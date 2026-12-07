@@ -19,12 +19,12 @@
 
   <main class="container">
     <h1>Book Appointment</h1>
-    <p class="subtitle">Fill details, confirm chey - appointment ready!</p>
+    <p class="subtitle">Fill the details and confirm - your appointment is ready!</p>
 
-    <form id="bookingForm" class="book-form">
-      <label>Hospital Select Chey</label>
+    <form id="bookingForm" class="form-box">
+      <label>Select Hospital</label>
       <select id="hospitalSelect" required>
-        <option value="">-- Hospital Select Chey --</option>
+        <option value="">-- Select Hospital --</option>
       </select>
 
       <label>Patient Name</label>
@@ -38,7 +38,7 @@
 
       <label>Time Slot</label>
       <select id="timeSlot" required>
-        <option value="">-- Slot Select Chey --</option>
+        <option value="">-- Select Slot --</option>
         <option>09:00 AM - 10:00 AM</option>
         <option>10:00 AM - 11:00 AM</option>
         <option>11:00 AM - 12:00 PM</option>
@@ -48,13 +48,13 @@
       </select>
 
       <label>Problem / Symptoms (Optional)</label>
-      <textarea id="symptoms" rows="3" placeholder="Ex: Fever 2 days, Headache"></textarea>
+      <textarea id="symptoms" rows="3" placeholder="Ex: Fever 2 days, Headache" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; font-size:15px;"></textarea>
 
-      <button type="submit" class="btn-primary">Confirm Booking</button>
+      <button type="submit">Confirm Booking</button>
     </form>
 
     <div id="bookingSuccess" class="success-box" style="display:none;">
-      <h2>✅ Booking Confirmed!</h2>
+      <h2>Booking Confirmed!</h2>
       <p id="successText"></p>
       <p>Booking ID: <b id="bookingId"></b></p>
       <a href="index.html" class="btn-book">Back to Home</a>
@@ -67,17 +67,14 @@
 
   <script src="js/hospitals.js"></script>
   <script>
-    // Fill hospital dropdown from hospitals.js
     function loadHospitals() {
       const select = document.getElementById("hospitalSelect");
       HOSPITALS.forEach(h => {
         const opt = document.createElement("option");
         opt.value = h.id;
-        opt.text = h.name + " - " + h.city + " (₹" + h.fee + ")";
+        opt.text = h.name + " - " + h.city + " (Rs." + h.fee + ")";
         select.appendChild(opt);
       });
-
-      // If came from hospitals.html?hospital=3, auto-select it
       const params = new URLSearchParams(window.location.search);
       const hid = params.get("hospital");
       if (hid) select.value = hid;
@@ -85,7 +82,6 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       loadHospitals();
-      // Set min date = today
       const dateInput = document.getElementById("bookDate");
       dateInput.min = new Date().toISOString().split("T")[0];
 
@@ -96,18 +92,16 @@
         const phone = document.getElementById("patientPhone").value;
         const date = document.getElementById("bookDate").value;
         const slot = document.getElementById("timeSlot").value;
-
         const hospital = HOSPITALS.find(x => String(x.id) === String(hId));
         const bookingId = "CLX" + Math.floor(1000 + Math.random() * 9000);
-
         document.getElementById("bookingForm").style.display = "none";
         const box = document.getElementById("bookingSuccess");
         box.style.display = "block";
         document.getElementById("successText").innerText =
-          "Hi " + name + ", mee appointment " + (hospital ? hospital.name : "") + " lo " + date + " " + slot + " ki confirm ayyindi. Confirmation SMS " + phone + " ki vasthundi.";
+          "Hi " + name + ", your appointment at " + (hospital ? hospital.name : "") + " on " + date + " " + slot + " is confirmed. Confirmation SMS will be sent to " + phone + ".";
         document.getElementById("bookingId").innerText = bookingId;
       });
     });
   </script>
 </body>
-  </html>
+</html>
